@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_135e23c06db7614c580c465a7f573138 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 14px;
+    border: 1.5px solid #555;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    max-width: 280px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+">
+    <div style="font-weight: bold; margin-bottom: 6px;">Топ-5 зон недоступності</div>
+    <div><span style="color: #dc143c; font-size: 15px;">●</span> Обрані зони (ваги 0.40 / 0.30 / 0.30, парки ≥ 5 акрів)</div>
+    <div style="margin-top: 6px; color: #333;">
+        Розмір кола відповідає пріоритету (#1 найбільше). Клікніть по зоні, щоб побачити причину.
+    </div>
+</div>
+    
+            <div class="folium-map" id="map_135e23c06db7614c580c465a7f573138" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_135e23c06db7614c580c465a7f573138 = L.map(
+                "map_135e23c06db7614c580c465a7f573138",
+                {
+                    center: [40.6223028, -73.97736420000001],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1ebf40412fb96aefd226cc7affee9282 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1ebf40412fb96aefd226cc7affee9282.addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var circle_marker_2ae44e538a0c04cb476e2d5203d5be22 = L.circleMarker(
+                [40.599329, -74.166465],
+                {"bubblingMouseEvents": true, "color": "#8b0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc143c", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+        var popup_642eb01c6e41857202a74fde6c16fb5a = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_cf877cb34c809bfc03c75a7df4ed9822 = $(`<div id="html_cf877cb34c809bfc03c75a7df4ed9822" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45;">         <b>#1 — ZIP 10314</b> (Staten Island)<br>         <b>Індекс недоступності:</b> 0.567<br>         <b>Населення:</b> 90,761<br>         <b>До метро:</b> 5.06 км | <b>До парку:</b> 0.82 км<br>         <hr style="margin: 6px 0;">         <b>Чому в топ-5:</b> Лідер у всіх сценаріях: велике населення (90 761) + далеко до метро (5.06 км)     </div>     </div>`)[0];
+                popup_642eb01c6e41857202a74fde6c16fb5a.setContent(html_cf877cb34c809bfc03c75a7df4ed9822);
+            
+        
+
+        circle_marker_2ae44e538a0c04cb476e2d5203d5be22.bindPopup(popup_642eb01c6e41857202a74fde6c16fb5a)
+        ;
+
+        
+    
+    
+            circle_marker_2ae44e538a0c04cb476e2d5203d5be22.bindTooltip(
+                `<div>
+                     #1 ZIP 10314 — індекс 0.567
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bfee7fe8ea3039e0974a9aac5f3c88f0 = L.marker(
+                [40.599329, -74.166465],
+                {
+}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var div_icon_fd67639c85e52d98648370d0d6fe8b94 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12px; font-weight: bold; color: #111; background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 4px; border: 1px solid #999; white-space: nowrap;\"\u003e#1 10314\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_bfee7fe8ea3039e0974a9aac5f3c88f0.setIcon(div_icon_fd67639c85e52d98648370d0d6fe8b94);
+            
+    
+            var circle_marker_3f91b75a4038d6b95ac0434cbfe037ab = L.circleMarker(
+                [40.559067, -73.907197],
+                {"bubblingMouseEvents": true, "color": "#8b0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc143c", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 2}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+        var popup_5cbead3b76a73a11b5be9063bf6f0374 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_663a11a8fd0a770b4dac619aa63b73e4 = $(`<div id="html_663a11a8fd0a770b4dac619aa63b73e4" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45;">         <b>#2 — ZIP 11697</b> (Queens)<br>         <b>Індекс недоступності:</b> 0.560<br>         <b>Населення:</b> 3,540<br>         <b>До метро:</b> 5.02 км | <b>До парку:</b> 3.61 км<br>         <hr style="margin: 6px 0;">         <b>Чому в топ-5:</b> Найгірша доступність великого парку серед топ-5 (3.61 км)     </div>     </div>`)[0];
+                popup_5cbead3b76a73a11b5be9063bf6f0374.setContent(html_663a11a8fd0a770b4dac619aa63b73e4);
+            
+        
+
+        circle_marker_3f91b75a4038d6b95ac0434cbfe037ab.bindPopup(popup_5cbead3b76a73a11b5be9063bf6f0374)
+        ;
+
+        
+    
+    
+            circle_marker_3f91b75a4038d6b95ac0434cbfe037ab.bindTooltip(
+                `<div>
+                     #2 ZIP 11697 — індекс 0.560
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_52ac732497f3056406871b3bbdcbacd7 = L.marker(
+                [40.559067, -73.907197],
+                {
+}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var div_icon_2c879a99e01e6f9c52e0af2a722cfc86 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12px; font-weight: bold; color: #111; background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 4px; border: 1px solid #999; white-space: nowrap;\"\u003e#2 11697\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_52ac732497f3056406871b3bbdcbacd7.setIcon(div_icon_2c879a99e01e6f9c52e0af2a722cfc86);
+            
+    
+            var circle_marker_c935007681b69af335a6bb959b51f26f = L.circleMarker(
+                [40.63213, -74.169102],
+                {"bubblingMouseEvents": true, "color": "#8b0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc143c", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16, "stroke": true, "weight": 2}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+        var popup_f2972724481879a22d29e1085071a076 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_ed042987f5119a64bb1830b1a868647e = $(`<div id="html_ed042987f5119a64bb1830b1a868647e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45;">         <b>#3 — ZIP 10303</b> (Staten Island)<br>         <b>Індекс недоступності:</b> 0.524<br>         <b>Населення:</b> 25,947<br>         <b>До метро:</b> 7.74 км | <b>До парку:</b> 0.75 км<br>         <hr style="margin: 6px 0;">         <b>Чому в топ-5:</b> Максимальна відстань до метро в аналізі (7.74 км)     </div>     </div>`)[0];
+                popup_f2972724481879a22d29e1085071a076.setContent(html_ed042987f5119a64bb1830b1a868647e);
+            
+        
+
+        circle_marker_c935007681b69af335a6bb959b51f26f.bindPopup(popup_f2972724481879a22d29e1085071a076)
+        ;
+
+        
+    
+    
+            circle_marker_c935007681b69af335a6bb959b51f26f.bindTooltip(
+                `<div>
+                     #3 ZIP 10303 — індекс 0.524
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_34c69e1754872ea72f07c540b2699c7c = L.marker(
+                [40.63213, -74.169102],
+                {
+}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var div_icon_472b441890332cf1e3e78fc85bf5339f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12px; font-weight: bold; color: #111; background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 4px; border: 1px solid #999; white-space: nowrap;\"\u003e#3 10303\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_34c69e1754872ea72f07c540b2699c7c.setIcon(div_icon_472b441890332cf1e3e78fc85bf5339f);
+            
+    
+            var circle_marker_4a0b83d8275b2f6d034f84b393aa4c8d = L.circleMarker(
+                [40.713969, -73.733316],
+                {"bubblingMouseEvents": true, "color": "#8b0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc143c", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+        var popup_5a6a6752d3b074d19452dccb42b950af = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_9a21564a5c158389d51f8a755aae5181 = $(`<div id="html_9a21564a5c158389d51f8a755aae5181" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45;">         <b>#4 — ZIP 11429</b> (Queens)<br>         <b>Індекс недоступності:</b> 0.514<br>         <b>Населення:</b> 31,780<br>         <b>До метро:</b> 4.26 км | <b>До парку:</b> 2.61 км<br>         <hr style="margin: 6px 0;">         <b>Чому в топ-5:</b> Подвійний дефіцит: далеко і до метро (4.26 км), і до парку (2.61 км)     </div>     </div>`)[0];
+                popup_5a6a6752d3b074d19452dccb42b950af.setContent(html_9a21564a5c158389d51f8a755aae5181);
+            
+        
+
+        circle_marker_4a0b83d8275b2f6d034f84b393aa4c8d.bindPopup(popup_5a6a6752d3b074d19452dccb42b950af)
+        ;
+
+        
+    
+    
+            circle_marker_4a0b83d8275b2f6d034f84b393aa4c8d.bindTooltip(
+                `<div>
+                     #4 ZIP 11429 — індекс 0.514
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cca789789807ba0e2f70e9f2dcf48118 = L.marker(
+                [40.713969, -73.733316],
+                {
+}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var div_icon_76e502b268027007c31ae48424eae71d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12px; font-weight: bold; color: #111; background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 4px; border: 1px solid #999; white-space: nowrap;\"\u003e#4 11429\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_cca789789807ba0e2f70e9f2dcf48118.setIcon(div_icon_76e502b268027007c31ae48424eae71d);
+            
+    
+            var circle_marker_c297b24005b63c0ff43afd4527516d43 = L.circleMarker(
+                [40.607019, -73.910741],
+                {"bubblingMouseEvents": true, "color": "#8b0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc143c", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+        var popup_2deb5cffb460fb722f5abdbc42f50b83 = L.popup({
+  "maxWidth": 340,
+});
+
+        
+            
+                var html_fb4a5c25378f9f32daeee1f8eabe3b54 = $(`<div id="html_fb4a5c25378f9f32daeee1f8eabe3b54" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45;">         <b>#5 — ZIP 11234</b> (Brooklyn)<br>         <b>Індекс недоступності:</b> 0.501<br>         <b>Населення:</b> 95,666<br>         <b>До метро:</b> 3.91 км | <b>До парку:</b> 0.57 км<br>         <hr style="margin: 6px 0;">         <b>Чому в топ-5:</b> Найбільше населення у топ-5 (95 666) + помітна відстань до метро (3.91 км)     </div>     </div>`)[0];
+                popup_2deb5cffb460fb722f5abdbc42f50b83.setContent(html_fb4a5c25378f9f32daeee1f8eabe3b54);
+            
+        
+
+        circle_marker_c297b24005b63c0ff43afd4527516d43.bindPopup(popup_2deb5cffb460fb722f5abdbc42f50b83)
+        ;
+
+        
+    
+    
+            circle_marker_c297b24005b63c0ff43afd4527516d43.bindTooltip(
+                `<div>
+                     #5 ZIP 11234 — індекс 0.501
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0f5cd139c86f8ba644ec598d481513bf = L.marker(
+                [40.607019, -73.910741],
+                {
+}
+            ).addTo(map_135e23c06db7614c580c465a7f573138);
+        
+    
+            var div_icon_50788a3346d92029cf64bfca9213e247 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12px; font-weight: bold; color: #111; background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 4px; border: 1px solid #999; white-space: nowrap;\"\u003e#5 11234\u003c/div\u003e",
+  "iconSize": [80, 20],
+  "iconAnchor": [-10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_0f5cd139c86f8ba644ec598d481513bf.setIcon(div_icon_50788a3346d92029cf64bfca9213e247);
+            
+</script>
+</html>
